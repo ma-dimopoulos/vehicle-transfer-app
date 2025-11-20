@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Register')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/header :: header('register')}"></header>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-4">
+                    <h3 class="text-center mb-4 fw-bold">Create Your Account</h3>
+
+                    <!-- Global error -->
+                    <div th:if="${errorMessage}" class="alert alert-danger text-center">
+                        <span th:text="${errorMessage}"></span>
+                    </div>
+
+                    <form th:action="@{/auth/register}"
+                          th:object="${user}" method="post">
+
+                        <!-- CSRF -->
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+                        <!-- Username -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Username</label>
+                            <input type="text" th:field="*{username}" class="form-control"
+                                   placeholder="Choose a username" autocomplete="username">
+                            <div class="text-danger small" th:errors="*{username}"></div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Email</label>
+                            <input type="email" th:field="*{email}" class="form-control"
+                                   placeholder="Enter your email address" autocomplete="email">
+                            <div class="text-danger small" th:errors="*{email}"></div>
+                        </div>
+
+                        <!-- First Name -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">First Name</label>
+                            <input type="text" th:field="*{firstName}" class="form-control"
+                                   placeholder="Enter your first name" autocomplete="given-name">
+                            <div class="text-danger small" th:errors="*{firstName}"></div>
+                        </div>
+
+                        <!-- Last Name -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Last Name</label>
+                            <input type="text" th:field="*{lastName}" class="form-control"
+                                   placeholder="Enter your last name" autocomplete="family-name">
+                            <div class="text-danger small" th:errors="*{lastName}"></div>
+                        </div>
+
+                        <!-- Vat IN -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">VAT Number</label>
+                            <input type="text" th:field="*{vat}" class="form-control"
+                                   placeholder="Enter your 9-digit VAT"
+                                   maxlength="9" minlength="9">
+                            <div class="text-danger small" th:errors="*{vat}"></div>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Password</label>
+                            <div class="input-group">
+                                <input type="password" th:field="*{password}"
+                                       class="form-control"
+                                       placeholder="Create your password"
+                                       autocomplete="new-password">
+                                <button type="button"
+                                        class="btn btn-outline-secondary"
+                                        onclick="togglePassword('password', this)">
+                                    Show
+                                </button>
+                            </div>
+                            <div class="text-danger small" th:errors="*{password}"></div>
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Confirm Password</label>
+                            <div class="input-group">
+                                <input type="password" id="confirmPassword" name="confirmPassword"
+                                       class="form-control"
+                                       placeholder="Repeat your password"
+                                       autocomplete="new-password">
+                                <button type="button"
+                                        class="btn btn-outline-secondary"
+                                        onclick="togglePassword('confirmPassword', this)">
+                                    Show
+                                </button>
+                            </div>
+                            <div class="text-danger small"
+                                 th:if="${confirmError}"
+                                 th:text="${confirmError}">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 fw-semibold">
+                            Register
+                        </button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <small>
+                            Already have an account?
+                            <a th:href="@{/auth/login}">Sign in</a>
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+<script>
+    function togglePassword(fieldId, btn) {
+        const field = document.getElementById(fieldId);
+        if (field.type === "password") {
+            field.type = "text";
+            btn.innerText = "Hide";
+        } else {
+            field.type = "password";
+            btn.innerText = "Show";
+        }
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/header :: head('Home')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/header :: header('home')}"></header>
+
+<main class="container">
+
+    <!-- Anonymous User (Not Logged In) -->
+    <div sec:authorize="isAnonymous()" class="row align-items-center py-5">
+        <div class="col-md-6 home-text">
+            <h1 class="fw-bold mb-4">Transfer Your Vehicle Easily & Securely</h1>
+            <p class="lead mb-4">
+                The V-Transfer platform allows you to manage your vehicles and 
+                perform ownership transfers quickly, safely, and entirely online.
+            </p>
+            <ul class="list-unstyled mb-4">
+                <li class="mb-3">
+                    <i class="fa-solid fa-car"></i>
+                    <strong>Add and register your vehicles</strong>
+                </li>
+                <li class="mb-3">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>                    
+                    <strong>Transfer vehicle ownership</strong> to another user using only their VAT number and Region.
+                </li>
+                <li class="mb-3">
+                    <i class="fa-solid fa-envelope"></i>
+                    <strong>Automatic email notifications</strong> sent to the recipient with approval options.
+                </li>
+                <li class="mb-3">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <strong>Receiver can accept or decline</strong> the incoming transfer instantly.
+                </li>
+            </ul>
+            <div class="home-buttons">
+                <a class="btn btn-primary btn-lg px-4" th:href="@{/auth/register}">
+                    Create an Account
+                </a>
+                <a class="btn btn-custom btn-lg px-4 ms-3" th:href="@{/auth/login}">
+                    Sign In
+                </a>
+            </div>
+        </div>
+        <div class="col-md-6 text-center">
+        <img th:src="@{/images/home.png}" alt="Home Image"
+            class="home-hero-img img-fluid">
+        </div>
+    </div>
+
+    <!-- Logged-in USER -->
+    <div sec:authorize="hasRole('USER')" class="row align-items-center py-5">
+        <div class="col-md-6 home-text">
+            
+            <h1 class="fw-bold mb-4">
+                Welcome back, <span th:text="${#authentication.name}">User</span>!
+            </h1>
+
+            <p class="lead mb-4">
+                Welcome to <strong>V-Transfer</strong>, your secure digital space for 
+                managing your vehicles and handling ownership transfers quickly and easily.
+            </p>
+
+            <p class="mb-4">
+                In your <strong>Vehicles</strong> page, you can register a new vehicle, 
+                edit details such as <em>color</em> or <em>MOT status</em>, and view all 
+                vehicles currently registered under your account.
+            </p>
+
+            <p class="mb-4">
+                Through the <strong>Transfers</strong> section, you may initiate a transfer 
+                to another user using only their <em>VAT number</em> and <em>Region</em>. 
+                You can also cancel outgoing transfer requests at any time.
+            </p>
+
+            <p class="mb-4">
+                If another user sends a vehicle transfer request to you, you will be able 
+                to <strong>accept</strong> or <strong>decline</strong> it instantly. 
+                Email notifications ensure you stay informed throughout the process.
+            </p>
+
+            <div class="home-buttons mt-4">
+                <a class="btn btn-primary btn-lg px-4" th:href="@{/vehicles}">
+                    My Vehicles
+                </a>
+                <a class="btn btn-custom btn-lg px-4 ms-3" th:href="@{/transfers}">
+                    Transfers
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 text-center">
+            <img th:src="@{/images/home.png}" alt="Home Image"
+                class="home-hero-img img-fluid">
+        </div>
+    </div>
+
+
+    <!-- Logged-in ADMIN -->
+    <div sec:authorize="hasRole('ADMIN')" class="row align-items-center py-5">
+        <div class="col-md-6 home-text">
+            <h1 class="fw-bold mb-4">Admin Dashboard</h1>
+            <p class="lead mb-4">
+                Welcome to the administrative panel of <strong>V-Transfer</strong>.  
+                Here you can manage all platform users and ensure the system  
+                operates smoothly and securely.
+            </p>
+            <ul class="list-unstyled mb-4">
+                <li class="mb-3">
+                    <i class="fa-solid fa-user-slash me-2"></i>
+                    <strong>Delete users</strong> — automatically removes their vehicles  
+                    and cancels or rejects all pending transfers.
+                </li>
+                <li class="mb-3">
+                    <i class="fa-solid fa-toggle-on me-2"></i>
+                    <strong>Enable / Disable accounts</strong> to restrict access  
+                    or reactivate inactive users anytime.
+                </li>
+                <li class="mb-3">
+                    <i class="fa-solid fa-users-gear me-2"></i>
+                    <strong>View all registered users</strong> except admin accounts.
+                </li>
+                <li class="mb-3">
+                    <i class="fa-solid fa-shield-halved me-2"></i>
+                    Maintain the platform’s <strong>security & data integrity</strong>  
+                    with full overview of user activity.
+                </li>
+            </ul>
+            <div class="home-buttons">
+                <a class="btn btn-primary btn-lg px-4"
+                   th:href="@{/admin/users}">
+                    Go to User List
+                </a>
+            </div>
+        </div>
+        <div class="col-md-6 text-center">
+            <img th:src="@{/images/admin-home.png}"
+                 alt="Admin Home Image"
+                 class="home-hero-img img-fluid">
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

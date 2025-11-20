@@ -1,0 +1,132 @@
+<div th:fragment="card(t)">
+    <div class="transfer-card mb-3">
+        <div class="card-body">
+            <div class="row gy-3">
+
+                <!-- Left Side: User Info -->
+                <div class="col-md-4">
+
+                    <h6 class="text-uppercase text-muted small mb-2">
+                        <span th:if="${#authentication.name == t.toUser.username}">From</span>
+                        <span th:if="${#authentication.name == t.fromUser.username}">To</span>
+                    </h6>
+
+                    <p class="fw-bold mb-0"
+                       th:text="${
+                           #authentication.name == t.toUser.username 
+                               ? t.fromUser.firstName + ' ' + t.fromUser.lastName 
+                               : t.toUser.firstName + ' ' + t.toUser.lastName
+                       }">
+                    </p>
+
+                    <p class="text-muted small mb-1"
+                       th:text="${
+                           #authentication.name == t.toUser.username 
+                               ? t.fromUser.email 
+                               : t.toUser.email
+                       }"></p>
+
+                    <p class="text-muted small mb-1">
+                        VAT:
+                        <strong th:text="${
+                            #authentication.name == t.toUser.username 
+                                ? t.fromUser.vat 
+                                : t.toUser.vat
+                        }"></strong>
+                    </p>
+
+                    <p class="text-muted small mb-1">
+                        Region:
+                        <strong th:text="${t.region}"></strong>
+                    </p>
+
+                </div>
+
+                <!-- Center: Vehicle Info -->
+                <div class="col-md-5">
+
+                    <h6 class="text-uppercase text-muted small mb-2">Vehicle</h6>
+
+                    <p class="fw-bold mb-1" th:text="${t.vehicle.plateNumber}"></p>
+
+                    <p class="text-muted small mb-1">
+                        <span th:text="${t.vehicle.brand}"></span>
+                        <span th:text="${t.vehicle.model}"></span>
+                        — 
+                        <span th:text="${t.vehicle.color}"></span>
+                    </p>
+
+                    <p class="text-muted small mb-1">
+                        Year: <strong th:text="${t.vehicle.year}"></strong>
+                    </p>
+
+                    <p class="text-muted small mb-0">
+                        MOT:
+                        <strong th:text="${t.vehicle.mot ? 'Yes' : 'No'}"></strong>
+                    </p>
+
+                </div>
+
+                <!-- Right Side: Actions -->
+                <div class="col-md-3 d-flex flex-column align-items-end justify-content-end">
+
+                    <!-- Pending incoming: accept/reject -->
+                    <div th:if="${#authentication.name == t.toUser.username and t.isPending()}" class="w-100 text-end">
+                        <form th:action="@{'/transfers/' + ${t.id} + '/accept'}" method="post" class="d-inline-block mb-1">
+                            <button class="btn btn-success btn-sm px-3">
+                                <i class="fa fa-check"></i> Accept
+                            </button>
+                        </form>
+
+                        <form th:action="@{'/transfers/' + ${t.id} + '/reject'}" method="post" class="d-inline-block">
+                            <button class="btn btn-danger btn-sm px-3">
+                                <i class="fa fa-times"></i> Reject
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Outgoing pending: cancel -->
+                    <div th:if="${#authentication.name == t.fromUser.username and t.isPending()}" class="text-end w-100">
+                        <form th:action="@{'/transfers/' + ${t.id} + '/cancel'}" method="post">
+                            <button class="btn btn-danger btn-sm px-3">
+                                <i class="fa fa-xmark"></i> Cancel
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- History -->
+                    <div th:if="${!t.isPending()}" class="text-end w-100">
+
+                        <span class="badge mb-1"
+                              th:classappend="${
+                                    t.isAccepted() ? 'bg-success' :
+                                    (t.isRejected() ? 'bg-danger' : 'bg-secondary')
+                              }"
+                              th:text="${t.status}">
+                        </span>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="row mt-3 text-muted small">
+
+                <!-- Left: Requested at-->
+                <div class="col text-start">
+                    Requested:
+                    <strong th:text="${#temporals.format(t.requestedAt, 'dd/MM/yyyy HH:mm')}"></strong>
+                </div>
+
+                <!-- Right: Processed at -->
+                <div class="col text-end">
+                    Processed:
+                    <strong th:text="${t.processedAt != null 
+                        ? #temporals.format(t.processedAt, 'dd/MM/yyyy HH:mm')
+                        : '—'
+                    }"></strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

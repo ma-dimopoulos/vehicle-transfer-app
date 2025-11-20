@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<th:block th:fragment="createTransferModal">
+
+    <!-- Create Transfer Modal -->
+    <div class="modal fade" id="createTransferModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <form th:action="@{/transfers/create}" method="post">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold">Create Vehicle Transfer</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row g-3">
+
+                            <!-- Vat IN -->
+                            <div class="col-md-6">
+                                <label class="form-label">Receiver VAT</label>
+                                <input type="text" name="receiverVat"
+                                       class="form-control"
+                                       placeholder="Enter VAT" maxlength="9">
+                                       <div class="text-danger small" th:if="${error_vat}" th:text="${error_vat}"></div>
+                            </div>
+
+                            <!-- Region -->
+                            <div class="col-md-6">
+                                <label class="form-label">Region</label>
+                                <select name="region" class="form-select">
+                                    <option disabled selected>Select region</option>
+                                    <option>Attica</option>
+                                    <option>Central Greece</option>
+                                    <option>Central Macedonia</option>
+                                    <option>Crete</option>
+                                    <option>Eastern Macedonia and Thrace</option>
+                                    <option>Epirus</option>
+                                    <option>Ionian Islands</option>
+                                    <option>North Aegean</option>
+                                    <option>Peloponnese</option>
+                                    <option>South Aegean</option>
+                                    <option>Thessaly</option>
+                                    <option>Western Greece</option>
+                                    <option>Western Macedonia</option>
+                                </select>
+                                <div class="text-danger small" th:if="${error_region}" th:text="${error_region}"></div>
+                            </div>
+
+                            <!-- Vehicle Select -->
+                            <div class="col-12">
+                                <label class="form-label">Select Vehicle</label>
+
+                                <select name="vehicleId" class="form-select" required>
+                                    <option disabled selected>Select a vehicle</option>
+                                    <option th:each="v : ${vehicles}"
+                                            th:value="${v.id}"
+                                            th:text="${v.plateNumber + ' — ' + v.brand + ' ' + v.model}">
+                                    </option>
+                                </select>
+                                <div class="text-danger small" th:if="${error_vehicle}" th:text="${error_vehicle}"></div>
+                                <div class="text-danger small" th:if="${error_general}" th:text="${error_general}"></div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            Create Transfer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</th:block>
+</html>

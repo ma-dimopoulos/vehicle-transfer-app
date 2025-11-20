@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+
+<!-- Head Fragment -->
+<head th:fragment="head(pageTitle)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title th:text="${pageTitle} ?: 'Vehicle Transfer App'">
+        Vehicle Transfer App
+    </title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<!-- Header nav Fragment -->
+<nav th:fragment="header(activePage)"
+     class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm py-2">
+    <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" th:href="@{/}">
+            <img th:src="@{/images/logo.png}" alt="Logo"
+                 style="height:40px" class="me-2">
+            <span>V-Transfer</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav">
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       th:href="@{/}"
+                       th:classappend="${activePage == 'home'} ? ' active' : ''">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item" sec:authorize="isAnonymous()">
+                    <a class="nav-link"
+                       th:href="@{/auth/login}"
+                       th:classappend="${activePage == 'login'} ? ' active' : ''">
+                        Login
+                    </a>
+                </li>
+
+                <li class="nav-item" sec:authorize="isAnonymous()">
+                    <a class="nav-link"
+                       th:href="@{/auth/register}"
+                       th:classappend="${activePage == 'register'} ? ' active' : ''">
+                        Register
+                    </a>
+                </li>
+
+                <li class="nav-item" sec:authorize="hasRole('USER')">
+                    <a class="nav-link"
+                       th:href="@{/vehicles}"
+                       th:classappend="${activePage == 'vehicles'} ? ' active' : ''">
+                        Vehicles
+                    </a>
+                </li>
+
+                <li class="nav-item" sec:authorize="hasRole('USER')">
+                    <a class="nav-link"
+                       th:href="@{/transfers}"
+                       th:classappend="${activePage == 'transfers'} ? ' active' : ''">
+                        Transfers
+                    </a>
+                </li>
+
+                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                    <a class="nav-link"
+                       th:href="@{/admin/users}"
+                       th:classappend="${activePage == 'users'} ? ' active' : ''">
+                        User List
+                    </a>
+                </li>
+
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link" href="#" onclick="document.getElementById('logoutForm').submit(); return false;">
+                        Logout
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <form id="logoutForm" th:action="@{/logout}" method="post" style="display:none;">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+    </form>
+    
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Page Not Found')}"></head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+<nav th:replace="~{fragments/header :: header('error')}"></nav>
+<div class="container my-auto">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-body text-center py-5">
+                    <i class="fa-solid fa-magnifying-glass text-secondary mb-4"
+                       style="font-size: 4rem;"></i>
+                    <h2 class="fw-bold">404 — Page Not Found</h2>
+                    <p class="text-muted mt-3">
+                        The page you're looking for doesn't exist or has been moved.
+                    </p>
+                    <a th:href="@{/}" class="btn btn-primary mt-4">
+                        <i class="fa-solid fa-house me-1"></i> Return Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,109 @@
+<div th:fragment="modal(vehicleForm)">
+
+    <div class="modal fade" id="addVehicleModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+
+                <form th:action="@{/vehicles}" method="post" th:object="${vehicleForm}">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">Add Vehicle</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <div class="row g-3">
+
+                            <!-- Plate Number -->
+                            <div class="col-md-6">
+                                <label class="form-label">Plate Number</label>
+                                <input type="text" class="form-control"
+                                       th:field="*{plateNumber}"
+                                       placeholder="e.g. ΙΒΧ-1234">
+                                <div class="text-danger small" th:errors="*{plateNumber}"></div>
+                            </div>
+
+                            <!-- Brand -->
+                            <div class="col-md-6">
+                                <label class="form-label">Brand</label>
+                                <input type="text" class="form-control"
+                                       th:field="*{brand}"
+                                       placeholder="e.g. Toyota">
+                                <div class="text-danger small" th:errors="*{brand}"></div>
+                            </div>
+
+                            <!-- Model -->
+                            <div class="col-md-6">
+                                <label class="form-label">Model</label>
+                                <input type="text" class="form-control"
+                                       th:field="*{model}"
+                                       placeholder="e.g. Corolla">
+                                <div class="text-danger small" th:errors="*{model}"></div>
+                            </div>
+
+                            <!-- Type -->
+                            <div class="col-md-6">
+                                <label class="form-label">Type</label>
+                                <select class="form-select" th:field="*{type}">
+                                    <option value="" disabled
+                                            th:selected="${vehicleForm.type == null}">
+                                        Select Type
+                                    </option>
+                                    <option value="passenger">Passenger</option>
+                                    <option value="motorcycle">Motorcycle</option>
+                                    <option value="truck">Truck</option>
+                                    <option value="van">Van</option>
+                                    <option value="bus">Bus</option>
+                                    <option value="suv">SUV</option>
+                                    <option value="electric">Electric</option>
+                                    <option value="hybrid">Hybrid</option>
+                                </select>
+                                <div class="text-danger small" th:errors="*{type}"></div>
+                            </div>
+
+                            <!-- Color -->
+                            <div class="col-md-6">
+                                <label class="form-label">Color</label>
+                                <input type="text" class="form-control"
+                                       th:field="*{color}"
+                                       placeholder="e.g. Black">
+                                <div class="text-danger small" th:errors="*{color}"></div>
+                            </div>
+
+                            <!-- Year -->
+                            <div class="col-md-6">
+                                <label class="form-label">Year</label>
+                                <input type="number" class="form-control"
+                                       th:field="*{year}"
+                                       placeholder="e.g. 2015">
+                                <div class="text-danger small" th:errors="*{year}"></div>
+                            </div>
+
+                            <!-- MOT -->
+                            <div class="col-md-6">
+                                <label class="form-label">MOT</label>
+                                <select class="form-select" th:field="*{mot}">
+                                    <option value="" disabled
+                                            th:selected="${vehicleForm.mot == null}">
+                                        Select MOT Status
+                                    </option>
+                                    <option th:value="true">Yes</option>
+                                    <option th:value="false">No</option>
+                                </select>
+                                <div class="text-danger small" th:errors="*{mot}"></div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Vehicle</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
